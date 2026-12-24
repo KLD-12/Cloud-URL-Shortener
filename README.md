@@ -24,7 +24,7 @@ The database file `links.db` is created automatically on the first run.
 
 You need Python installed.
 
-**Windows:** double-click `run.bat`.
+Windows: double-click run.bat. If Windows blocks it, open cmd in this folder and type py -m pip install -r requirements.txt, then py app.py.
 
 **Mac or Linux:** open a terminal in this folder and type:
 
@@ -42,7 +42,7 @@ When you enter a link, the app first checks that it starts with `http://` or `ht
 1. Make a free account and open a Bash console.
 2. Run `git clone` with this repository's link, and name the folder `url-shortener`:
 
-       git clone YOUR-REPO-LINK url-shortener
+       git clone https://github.com/KLD-12/Cloud-URL-Shortener.git url-shortener
 
 3. Create a virtualenv and install Flask:
 
