@@ -24,7 +24,7 @@ The database file `links.db` is created automatically on the first run.
 
 You need Python installed.
 
-Windows: double-click run.bat. If Windows blocks it, open cmd in this folder and type py -m pip install -r requirements.txt, then py app.py.
+Windows: double-click run.bat. If Windows blocks it, open cmd in this folder and type 'py -m pip install -r requirements.txt', then 'py app.py'.
 
 **Mac or Linux:** open a terminal in this folder and type:
 
