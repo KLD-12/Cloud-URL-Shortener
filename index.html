@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Shortener</title>
+<style>
+:root { color-scheme: light dark; --accent: #2447d5; }
+body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 3rem 1rem; line-height: 1.5; }
+h1 { font-size: 2rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; }
+input { flex: 1 1 16rem; padding: .75rem; font: inherit; border: 2px solid var(--accent); border-radius: 4px; }
+button { padding: .75rem 1.25rem; font: inherit; background: var(--accent); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.result { font-size: 1.25rem; border-left: 4px solid var(--accent); padding-left: .75rem; }
+.error { color: #d0342c; }
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #8884; }
+td.long { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Shorten a link</h1>
+<form method="post">
+  <input type="url" name="url" placeholder="https://example.com/a/very/long/link" aria-label="Long link" required>
+  <button>Shorten</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if short %}<p class="result"><a href="{{ short }}" target="_blank">{{ short }}</a></p>{% endif %}
+
+<h2>Recent links</h2>
+{% if links %}
+<div class="wrap"><table>
+  <tr><th>Short</th><th>Original</th><th>Clicks</th></tr>
+  {% for link in links %}
+  <tr>
+    <td><a href="/{{ link.code }}" target="_blank">{{ link.code }}</a></td>
+    <td class="long" title="{{ link.url }}">{{ link.url }}</td>
+    <td>{{ link.clicks }}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p>No links yet. Paste one above.</p>{% endif %}
+</body>
+</html>

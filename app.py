@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 from flask import Flask, abort, redirect, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "links.db")
 ALPHABET = string.ascii_letters + string.digits
 

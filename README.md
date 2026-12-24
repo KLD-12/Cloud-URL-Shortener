@@ -14,7 +14,7 @@ I used Python (Flask) for the backend, SQLite to store the links, and HTML/CSS f
 ## Files
 
 - `app.py` - the main program
-- `templates/index.html` - the web page
+- `index.html` - the web page
 - `requirements.txt` - what needs to be installed
 - `run.bat` - starts the app on Windows
 
