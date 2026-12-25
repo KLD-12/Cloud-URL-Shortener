@@ -1,5 +1,7 @@
 # Cloud URL Shortener
 
+**Live demo:** https://kld12.pythonanywhere.com
+
 This is a small web app that turns a long link into a short one. It also counts how many times each short link is opened.
 
 I used Python (Flask) for the backend, SQLite to store the links, and HTML/CSS for the page.
